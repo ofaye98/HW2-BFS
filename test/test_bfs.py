@@ -21,6 +21,12 @@ def test_bfs_traversal():
     assert G.number_of_nodes() > 0, "network provided should not be empty"
 
     start = next(iter(G.nodes)) # pick start node
+    traversal = g.bfs(start) # get traversal path
+
+    # output traversal for mini data set
+    print("\n tiny_network BFS traversal")
+    print("\n start:", start)
+    print("\n traversal:", traversal)
 
     # check node count
     reachable_nodes = {start} | nx.descendants(G, start) # get all reachable nodes
