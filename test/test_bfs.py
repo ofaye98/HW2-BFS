@@ -75,4 +75,40 @@ def test_bfs():
         # check if it returns None if we are given an unreachable end node
         assert g.bfs(start, bad_end) is None, "Should return None when no path exists"    
 
-# %%
+def test_edge_cases():
+    """
+    Test edge cases:
+    - invalid start and end nodes
+    - empty graph
+    """
+    data_path = Path(__file__).resolve().parents[1] # path to repo
+    tiny_net_path = data_path / "data" / "tiny_network.adjlist" # path to tiny network
+    
+    g = graph.Graph(str(tiny_net_path))
+    G = g.graph  # underlying networkx DiGraph
+
+    # edge case - invalid start
+    assert g.bfs("dis_node_aint_real") is None, "failed edge case - start node"
+
+    # edge case - invalid end
+    start = next(iter(G.nodes))
+    assert g.bfs(start, "dis_node_aint_real") is None, "failed edge case - end node"
+
+    # edge case - empty graph
+    empty_path = data_path / "data" / "empty.adjlist"
+    g_empty = graph.Graph(str(empty_path))
+    G_empty = g_empty.graph
+
+    assert g_empty.graph.number_of_nodes() == 0, "failed edge case - empty graph"
+
+    assert g_empty.bfs("any_nodes_here_lol") is None, "failed edge case - empty graph"
+    assert g_empty.bfs("any_nodes_here_lol", "ig_none") is None, "failed edge case - empty graph"
+
+def test_raise_exception():
+    """
+    Test this fail: raise an exception when trying to initialize a graph with a missing file
+    """
+    data_path = Path(__file__).resolve().parents[1] # path to repo
+    missing_path = data_path / "data" / "this_file_is_missing.adjlist" 
+    with pytest.raises(FileNotFoundError):
+        graph.Graph(str(missing_path))
