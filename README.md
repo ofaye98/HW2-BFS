@@ -1,63 +1,23 @@
 # Assignment 2
 Breadth-first search
 
-# Assignment Overview
-The purpose of this assignment is to get you comfortable working with graph structures and to implement a breadth-first search function to traverse the graph and find the shortest path between nodes.
+# Description of methods
+For coding bfs function:
+I used this webpage to better understand BFS. This page also helped me the most when trying to code the shortest path portion:
+https://www.datacamp.com/tutorial/breadth-first-search-in-python
 
-# Assignment Tasks
+I used this stackoverflow page to get help with getting traversal path
+https://stackoverflow.com/questions/77539424/breadth-first-search-bfs-in-python-for-path-traversed-and-shortest-path-taken 
 
-## Coding Assessment
-In search/graph.py:
-* Define the function bfs that takes in a graph, start node, and optional node and:
-	* If no end node is provided, returns a list of nodes in order of breadth-first search traversal from the given start node
-	* If an end node is provided and a path exists, returns a list of nodes in order of the shortest path to the end node
-	* If an end node is provided and a path does not exist, returns None
-* Be sure that your code can handle possible edge cases, e.g.:
-	* running bfs traversal on an empty graph
-	* running bfs traversal on an unconnected graph
-	* running bfs from a start node that does not exist in the graph
-	* running bfs search for an end node that does not exist in the graph
-	* any other edge cases you can think of 
+Also used these videos to understand basic concepts of BFS:
+https://www.youtube.com/watch?v=xlVX7dXLS64
+https://www.youtube.com/watch?v=HZ5YTanv5QE
 
-In test/test_bfs.py:
-* Write unit tests for breadth-first traversal and breadth-first search 
-* You may use the two networks provided in the data folder or create your own for testing
-* Test at least 2 possible edge cases (listed above)
-* Include a test case that fails and raises an exception
+For coding the unit tests:
+Used this page to learn how to get traversal from networkx (for comparison purposed):
+https://networkx.org/documentation/networkx-2.2/reference/algorithms/generated/networkx.algorithms.traversal.breadth_first_search.bfs_edges.html 
 
-
-## Software Development Assessment
-
-* Write unit tests (in the test_bfs.py file) for your breadth first search
-* Replace these instructions with a brief description of bfs in your forked repo
-	
-* Automate Testing with a [Github Actions](https://docs.github.com/en/actions)
-
-	See blogposts below on helping set up github actions with pytest:
-	
-	* [post 1](https://blog.dennisokeeffe.com/blog/2021-08-08-pytest-with-github-actions)
-	* [post 2](https://mattsegal.dev/pytest-on-github-actions.html)
-	* Add "! [BuildStatus] (https://github.com/ < your-github-username > /HW2-BFS/workflows/HW2-BFS/badge.svg?event=push)" (update link and remove spaces) to the beginning of your readme file
-	* Also refer to previous assignment for more in-depth help with GitHub actions
-
-	Ensure that the github actions complete the following:
-	* runs pytest
-
-# Getting Started
-To get started you will need to fork this repository onto your own github. You will then work on the code base from your own repo and make changes to it in the form of commits. 
-
-# Reference Information
-## Test Data
-Two networks have been provided in an adjacency list format readable by [networkx](https://networkx.org/), is a commonly used python package for working with graph structures. These networks consist of two types of nodes:
-* Faculty nodes 
-* Pubmed ID nodes
-
-However, since these are both stored as strings, you can treat them as equivalent nodes when traversing the graph. The first graph ("citation_network.adjlist") has nodes consisting of all BMI faculty members, the top 100 Pubmed papers *cited by* faculty, and the top 100 papers that *cite* faculty publications. Edges are directed and and edge from node A -> B indicates that node A *is cited by* node B. There are 5120 nodes and 9247 edges in this network.
-
-The second network is a subgraph of the first, consisting of only the nodes and edges along the paths between a small subset of faculty. There are 30 nodes and 64 edges.
-
-# Completing the assignment
-Make sure to push all your code to github, ensure that your unit tests are correct, and submit a link to your github through the google classroom assignment.
+I used the networkx documentation page (https://networkx.org/documentation/networkx-2.2/index.html) in general when calling certain functions such as: nx.descendants(), nx.bfs_edges(), nx.shortest_path(). These functions were helpful mostly for checking if my bfs function correctly returned all nodes when traversing, and the shortest path when given an end node.
 
 # Grading
 
