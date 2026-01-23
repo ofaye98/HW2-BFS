@@ -1,4 +1,4 @@
-# This is a basic workflow to help you get started with Actions
+# This is a basic workflow to help you get started with Actions.
 
 name: project2
 
@@ -6,7 +6,7 @@ name: project2
 on:
   # Triggers the workflow on push or pull request events but only for the main branch
   push:
-    branches: [ main ]
+    branches: [ main, for-submitting ]
 
   workflow_dispatch:
 
