@@ -1,3 +1,4 @@
+from collections import deque # for optimized performance https://stackoverflow.com/questions/77539424/breadth-first-search-bfs-in-python-for-path-traversed-and-shortest-path-taken#comment140949783_77539683
 import networkx as nx
 
 class Graph:
@@ -12,47 +13,39 @@ class Graph:
         """
         self.graph = nx.read_adjlist(filename, create_using=nx.DiGraph, delimiter=";")
 
-    def bfs(self, graph: nx.Graph, start, end=None):
+    def bfs(self, start, end=None):
         """
-        TODO: write a method that performs a breadth first traversal and pathfinding on graph G
+        TO DO: write a method that performs a breadth first traversal and pathfinding on graph G
 
         * If there's no end node input, return a list nodes with the order of BFS traversal
         * If there is an end node input and a path exists, return a list of nodes with the order of the shortest path
         * If there is an end node input and a path does not exist, return None
 
         """
-        visited = [] # list to keep track of visited nodes
-        queue = [] # list to store nodes in queue
-
-        # add start nodes to both
-        visited.append(start)
-        queue.append(start)
-
         # handle edge case - no start node
         if start not in self.graph:
             print(f"Error: Start node '{start}' not found")
-            return []
+            return None
         
         # handle edge case - given an end node that does not exist in the graph
         if end is not None and end not in self.graph:
             print(f"Error: End node '{end}' not found")
-            return []
+            return None
+        
+        # handle edge case - unconnected graph
+        # all nodes not visited after the BFS (these cannot be reached from my start point)
+
+        visited = set() # use a set to avoid keeping duplicates
+        queue = deque([start]) # deque object to store nodes that have been visited but neighbors not explored 
+        visited.add(start)
         
         while queue:
-            current_node = queue.popleft() # remove and return first element in the list
-            if current_node not in visited: # check if visited
-                visited.append(current_node) # mark this as visited
-            if end and current_node == end: # if we reach the end node
-                return nx.shortest_path(graph, start, end)# get the shortest path
+            current_node = queue.popleft() # remove and return oldest node in the queue
+            print(current_node, end = "")
             # explore neighbors
             for neighbor in self.graph.neighbors(current_node):
                 if neighbor not in visited:
-                    visited.append(neighbor) # mark this as visited
-                    queue.append(neighbor) # need to place the next node in queue
-        if end: # if no end node found
-            return None
-        return visited # if no end node is provided return list of nodes in order of bfs traversal
-
-
-
-
+                    visited.add(neighbor) # mark this as visited
+                    queue.append(neighbor) # add neighbor to end of queue
+        
+        return visited 
