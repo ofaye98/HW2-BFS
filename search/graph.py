@@ -38,14 +38,28 @@ class Graph:
         visited = set() # use a set to avoid keeping duplicates
         queue = deque([start]) # deque object to store nodes that have been visited but neighbors not explored 
         visited.add(start)
+
+        traversal = [] # for storing traversal order
+        parent = {start:None} # for storing shortest path
         
         while queue:
             current_node = queue.popleft() # remove and return oldest node in the queue
-            print(current_node, end = "")
+            traversal.append(current_node) # track this traversal order
+            # given an end node and we reach it, get shortest path
+            if end is not None and current_node == end:
+                path = [] # for reconstructing path
+                while current_node is not None: 
+                    path.append(current_node)
+                    current_node = parent[current_node]
+                return path[::-1] # path was originally built from end to start, need to reverse
             # explore neighbors
             for neighbor in self.graph.neighbors(current_node):
                 if neighbor not in visited:
                     visited.add(neighbor) # mark this as visited
+                    parent[neighbor] = current_node # record how we reached this neighbor
                     queue.append(neighbor) # add neighbor to end of queue
+
+        if end is not None: # user requested a path
+            return None # if end node is provided and no path exists, return None
         
-        return visited 
+        return traversal # if no end node is provided, return traversal 
