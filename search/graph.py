@@ -22,18 +22,24 @@ class Graph:
         * If there is an end node input and a path does not exist, return None
 
         """
+        # handle edge case - empty graph
+        if self.graph.number_of_nodes() == 0:
+            print(f"Error: Graph is empty")
+            return None
+        # handle edge case - unconnected graph
+            # already handled when we explore neighbors (only explore ones we can reach)
+            # also handled at the end (if end is not None)
         # handle edge case - no start node
         if start not in self.graph:
             print(f"Error: Start node '{start}' not found")
             return None
-        
         # handle edge case - given an end node that does not exist in the graph
         if end is not None and end not in self.graph:
             print(f"Error: End node '{end}' not found")
             return None
-        
-        # handle edge case - unconnected graph
-        # all nodes not visited after the BFS (these cannot be reached from my start point)
+        # handle edge case - given an end node that is the same as the start node
+        if end is not None and start == end:
+            return [start]
 
         visited = set() # use a set to avoid keeping duplicates
         queue = deque([start]) # deque object to store nodes that have been visited but neighbors not explored 
