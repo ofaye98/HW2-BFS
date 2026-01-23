@@ -45,6 +45,34 @@ def test_bfs():
     Include an additional test for nodes that are not connected 
     which should return None. 
     """
-    pass
+    data_path = Path(__file__).resolve().parents[1] # path to repo
+    cit_net_path = data_path / "data" / "citation_network.adjlist" # path to citation network
+    
+    g = graph.Graph(str(cit_net_path))
+    G = g.graph  # underlying networkx DiGraph
+
+    assert G.number_of_nodes() > 0, "network provided should not be empty"
+
+    start = next(iter(G.nodes)) # pick start node
+
+    # test connected graph - if shortest path is returned
+    reachable = list(nx.descendants(G, start)) # get list of reachable nodes from the start node
+    if reachable:
+        end = reachable[-1]  # get last reachable node in the list
+        nx_shortest_path = nx.shortest_path(G, start, end) # get the shortest path using nx, to compare with mine
+        shortest_path = g.bfs(start, end) # get shortest path from my bfs function
+        # compare paths
+        assert shortest_path == nx_shortest_path, "incorrect, returned path is not the shortest path"
+    else:
+        # if reachable is empty then pass
+        pass
+
+    # test unconnected graph
+    reachable_set = {start} | nx.descendants(G, start) # get ground truth set of reachable nodes from start
+    unreachable = [n for n in G.nodes if n not in reachable_set] # get list of unreachable nodes
+    if unreachable:
+        bad_end = unreachable[0] # get first unreachable node in the list
+        # check if it returns None if we are given an unreachable end node
+        assert g.bfs(start, bad_end) is None, "Should return None when no path exists"    
 
 # %%
